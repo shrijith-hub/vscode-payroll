@@ -1,8 +1,8 @@
 const express = require("express");
 const router = express.Router();
 const controller = require("../controllers/salaryStructureController");
-const auth = require("../middlewares/authMiddleware");
+const { verifyToken, checkRole } = require("../middlewares/authMiddleware");
 
-router.post("/", auth("HR_ADMIN"), controller.createSalaryStructure);
+router.post("/", verifyToken, checkRole(["ADMIN", "HR"]), controller.createSalaryStructure);
 
 module.exports = router;

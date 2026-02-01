@@ -5,10 +5,12 @@ const {
   getPayslipByPayrollId
 } = require("../controllers/PayslipController");
 
+const { verifyToken, checkRole } = require("../middlewares/authMiddleware");
+
 // Create payslip
-router.post("/generate", generatePayslip);
+router.post("/generate", verifyToken, checkRole(["ADMIN", "HR"]), generatePayslip);
 
 // Get payslip by payroll ID
-router.get("/:payrollId", getPayslipByPayrollId);
+router.get("/:payrollId", verifyToken, getPayslipByPayrollId);
 
 module.exports = router;
